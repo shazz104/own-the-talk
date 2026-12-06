@@ -1,0 +1,18 @@
+image: assets/posts/03-clarity.png
+platforms: instagram,linkedin,x
+x: Confusion is expensive. Before your next big decision, ask: What do I actually want? What am I afraid of? What is the smallest step I can take today? #OwnTheTalk #Clarity
+
+Confusion is expensive.
+
+It costs you time, money, and the opportunities you never say yes to.
+
+Before your next big decision, answer three questions:
+1. What do I actually want here?
+2. What am I afraid will happen?
+3. What is the smallest next step I can take today?
+
+Clarity isn't something you find. It's something you build, one honest answer at a time.
+
+Which question is hardest for you? Tell me below.
+
+#OwnTheTalk #Clarity #Mindset #DecisionMaking #PersonalGrowth #LifeLessons

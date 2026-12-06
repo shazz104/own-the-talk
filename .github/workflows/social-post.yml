@@ -1,0 +1,50 @@
+name: Post to socials
+
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "Post file, e.g. posts/01-intro.md (leave empty to use text below)"
+        required: false
+        default: ""
+      text:
+        description: "Caption (overrides the post file's caption)"
+        required: false
+        default: ""
+      platforms:
+        description: "Comma list: instagram,x,linkedin (empty = use the post file's list)"
+        required: false
+        default: ""
+      image:
+        description: "Image/video URL or repo path (empty = use the post file's image)"
+        required: false
+        default: ""
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests requests-oauthlib
+      - name: Publish
+        env:
+          POST_FILE: ${{ inputs.post }}
+          POST_TEXT: ${{ inputs.text }}
+          PLATFORMS: ${{ inputs.platforms }}
+          IMAGE: ${{ inputs.image }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_AUTHOR: ${{ secrets.LINKEDIN_AUTHOR }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+        run: python scripts/post_social.py
