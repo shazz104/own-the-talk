@@ -13,6 +13,6 @@ Before your next big decision, answer three questions:
 
 Clarity isn't something you find. It's something you build, one honest answer at a time.
 
-Which question is hardest for you? Tell me below.
+Which question is hardest for you? Drop it in the comments.
 
 #OwnTheTalk #Clarity #Mindset #DecisionMaking #PersonalGrowth #LifeLessons
