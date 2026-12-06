@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       post:
-        description: "Post file to publish now, e.g. posts/01-intro.md (empty = all due posts)"
+        description: "Post file to publish now, e.g. posts/01-intro.md (empty = all due posts, --check = test token only)"
         required: false
         default: ""
 
@@ -31,6 +31,7 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
+          GRAPH_HOST: ${{ vars.GRAPH_HOST }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           NOTIFY_TO: ${{ secrets.NOTIFY_TO }}

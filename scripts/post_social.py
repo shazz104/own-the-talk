@@ -28,6 +28,7 @@ import requests
 env = os.environ.get
 LOG = Path("posted.log")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+HOST = f"https://{env('GRAPH_HOST') or 'graph.facebook.com'}/{env('GRAPH_VERSION') or 'v23.0'}"
 
 
 def read_post(path):
@@ -52,11 +53,11 @@ def ok(r):
     return r.json() if r.content else {}
 
 
-# ---------- Instagram (API setup with Instagram Login) ----------
+# ---------- Instagram (API setup with Unified login; system user token) ----------
 def post_instagram(caption, media_url):
     if not media_url:
         raise RuntimeError("Instagram needs an image or video")
-    host = f"https://graph.instagram.com/{env('GRAPH_VERSION') or 'v23.0'}"
+    host = HOST
     tok, uid = env("IG_TOKEN"), env("IG_USER_ID")
     data = {"caption": caption, "access_token": tok}
     if media_url.lower().split("?")[0].endswith((".mp4", ".mov")):
@@ -129,8 +130,17 @@ def due_posts():
             yield p
 
 
+def check():
+    """Test the token without posting anything."""
+    r = ok(requests.get(f"{HOST}/{env('IG_USER_ID')}", params={"fields": "username,media_count", "access_token": env("IG_TOKEN")}))
+    print(f"[check] connected to @{r.get('username')} ({r.get('media_count')} posts). Token works.")
+
+
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args == ["--check"]:
+        check()
+        sys.exit(0)
     paths = list(due_posts()) if args == ["--due"] else [Path(a) for a in args]
     if not paths:
         print("Nothing to post.")
