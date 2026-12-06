@@ -41,10 +41,10 @@ def post(name,label,kicker,headline,sub,hl_gold=None,W=1080,H=1350):
         d.text((80,y),ln,font=sf,fill=MUTED); y+=56
     assert y < H-190, (name,y)
     im.save(name)
-#post('assets/posts/01-intro.png','INTRO','Life · Business · Sales',
-#     "Most people don't lack talent. They lack the words to own the room.",
-#     "Practical lessons on thinking clearly, growing your business and closing conversations.",
-#     hl_gold={'own','room'})
+post('assets/posts/01-intro.png',None,'Life · Business · Sales',
+     "Most people don't lack talent. They lack the words to own the room.",
+     "Practical lessons on thinking clearly, growing your business and closing conversations.",
+     hl_gold={'own','room'})
 post('assets/posts/02-talk-up-01.png',None,'Talk Up #1 · Sales objection',
      '"It\'s too expensive." Don\'t drop the price.',
      'Agree calmly, then ask: "Compared to what?" Their answer tells you exactly what to explain next.',
