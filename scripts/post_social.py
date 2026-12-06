@@ -9,6 +9,7 @@ Usage:
 
 Post file format (settings, blank line, caption):
   date: 2026-12-08
+  approved: no            (must be "yes" or the post is held)
   image: assets/posts/01-intro.png
   x: Short version for X (under 280 characters)
 
@@ -75,33 +76,56 @@ def post_instagram(caption, media_url):
     return ok(requests.post(f"{host}/{uid}/media_publish", data={"creation_id": cid, "access_token": tok}))["id"]
 
 
-# ---------- Email the manual versions ----------
-def email_manual(name, meta, ig_status):
-    user, pwd, to = env("SMTP_USER"), env("SMTP_PASS"), env("NOTIFY_TO")
+# ---------- Email ----------
+def send(to, subject, text, image=""):
+    user, pwd = env("SMTP_USER"), env("SMTP_PASS")
     if not (user and pwd and to):
-        print("[email] skipped: SMTP_USER / SMTP_PASS / NOTIFY_TO not set")
+        print(f"[email] skipped ({subject}): SMTP_USER / SMTP_PASS / recipient not set")
         return
-    x_text = meta.get("x") or meta["caption"][:280]
     msg = EmailMessage()
-    msg["Subject"] = f"Own The Talk: post ready for LinkedIn and X ({name})"
-    msg["From"], msg["To"] = user, to
-    msg.set_content(
-        f"Instagram: {ig_status}\n\n"
-        "========== LINKEDIN (copy everything below) ==========\n\n"
-        f"{meta['caption']}\n\n"
-        "========== X (copy everything below) ==========\n\n"
-        f"{x_text}\n\n"
-        "The image is attached. Post it with both.\n"
-    )
-    img = meta.get("image", "")
-    if img and not img.startswith("http") and Path(img).exists():
-        ctype = mimetypes.guess_type(img)[0] or "application/octet-stream"
+    msg["Subject"], msg["From"], msg["To"] = subject, user, to
+    msg.set_content(text)
+    if image and not image.startswith("http") and Path(image).exists():
+        ctype = mimetypes.guess_type(image)[0] or "application/octet-stream"
         maintype, subtype = ctype.split("/", 1)
-        msg.add_attachment(Path(img).read_bytes(), maintype=maintype, subtype=subtype, filename=Path(img).name)
+        msg.add_attachment(Path(image).read_bytes(), maintype=maintype, subtype=subtype, filename=Path(image).name)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(user, pwd)
         s.send_message(msg)
-    print(f"[email] sent to {to}")
+    print(f"[email] sent to {to}: {subject}")
+
+
+def email_manual(name, meta, ig_status):
+    x_text = meta.get("x") or meta["caption"][:280]
+    send(env("NOTIFY_TO"), f"Own The Talk: post ready for LinkedIn and X ({name})",
+         f"Instagram: {ig_status}\n\n"
+         "========== LINKEDIN (copy everything below) ==========\n\n"
+         f"{meta['caption']}\n\n"
+         "========== X (copy everything below) ==========\n\n"
+         f"{x_text}\n\n"
+         "The image is attached. Post it with both.\n",
+         meta.get("image", ""))
+
+
+def approved(meta):
+    return meta.get("approved", "").lower() in ("yes", "true", "y")
+
+
+def remind():
+    """Email the approver a preview of tomorrow's posts that are not approved yet."""
+    tomorrow = dt.datetime.now(IST).date() + dt.timedelta(days=1)
+    for p in sorted(Path("posts").glob("*.md")):
+        meta = read_post(p)
+        if meta.get("date") != tomorrow.isoformat() or approved(meta):
+            continue
+        edit = f"https://github.com/{env('REPO')}/edit/main/{p.as_posix()}"
+        send(env("APPROVER_EMAIL"), f"Approve tomorrow's post? ({p.name}, {tomorrow:%d %b} 7:00 PM IST)",
+             f"This post goes out tomorrow at 7:00 PM IST, only if approved.\n\n"
+             f"To approve: reply to Claude in chat, or open {edit}\n"
+             f"and change 'approved: no' to 'approved: yes'.\n\n"
+             f"========== CAPTION ==========\n\n{meta['caption']}\n\n"
+             f"========== X VERSION ==========\n\n{meta.get('x', '')}\n",
+             meta.get("image", ""))
 
 
 def publish(path):
@@ -125,9 +149,13 @@ def due_posts():
     today = dt.datetime.now(IST).date()
     done = posted()
     for p in sorted(Path("posts").glob("*.md")):
-        d = read_post(p).get("date")
+        meta = read_post(p)
+        d = meta.get("date")
         if d and p.name not in done and dt.date.fromisoformat(d) <= today:
-            yield p
+            if approved(meta):
+                yield p
+            else:
+                print(f"[hold] {p.name} is due but not approved, so it was not posted")
 
 
 def check():
@@ -140,6 +168,9 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args == ["--check"]:
         check()
+        sys.exit(0)
+    if args == ["--remind"]:
+        remind()
         sys.exit(0)
     paths = list(due_posts()) if args == ["--due"] else [Path(a) for a in args]
     if not paths:

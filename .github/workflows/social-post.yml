@@ -1,6 +1,7 @@
 name: Post to socials
 
-# Runs every day at 7:00 PM IST and publishes posts whose date has arrived.
+# Runs every day at 7:00 PM IST: publishes approved posts whose date has arrived,
+# then emails an approval request for tomorrow's posts.
 # Can also be run by hand for one post file.
 on:
   schedule:
@@ -35,8 +36,17 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+          APPROVER_EMAIL: ${{ secrets.APPROVER_EMAIL }}
           POST_ARG: ${{ inputs.post || '--due' }}
         run: python scripts/post_social.py "$POST_ARG"
+      - name: Ask for approval of tomorrow's posts
+        if: always() && github.event_name == 'schedule'
+        env:
+          REPO: ${{ github.repository }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          APPROVER_EMAIL: ${{ secrets.APPROVER_EMAIL }}
+        run: python scripts/post_social.py --remind
       - name: Record what was posted
         if: always()
         run: |

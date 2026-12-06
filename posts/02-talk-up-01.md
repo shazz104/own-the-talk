@@ -1,5 +1,6 @@
 image: assets/posts/02-talk-up-01.png
 date: 2026-12-10
+approved: no
 x: "It's too expensive" rarely means "I can't afford it." It means "I don't see the value yet." Agree calmly, then ask: "Compared to what?" Their answer tells you what to explain next. #TalkUp #SalesTips
 
 Talk Up #1: "It's too expensive."
