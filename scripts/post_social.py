@@ -13,7 +13,13 @@ Post file format (settings, blank line, caption):
   image: assets/posts/01-intro.png
   x: Short version for X (under 280 characters)
 
-  Caption for Instagram and LinkedIn...
+  Instagram caption...
+
+  ---linkedin---
+
+  LinkedIn version (business strategy only; leave out to skip LinkedIn)
+
+See STRATEGY.md for the content rules.
 """
 import datetime as dt
 import mimetypes
@@ -32,14 +38,34 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 HOST = f"https://{env('GRAPH_HOST') or 'graph.facebook.com'}/{env('GRAPH_VERSION') or 'v23.0'}"
 
 
+# Hard rules from STRATEGY.md: stay anonymous, never signal job seeking.
+import hashlib
+import re
+
+# Personal names are stored only as hashes, so they never appear in this repo.
+BANNED_NAME_HASHES = {'16c288ca7ff062c7', 'eec47d9891bc884a'}
+BANNED = ["open to work", "opentowork", "open for work", "looking for opportunities",
+          "looking for a new role", "available for hire", "hire me", "seeking opportunities", "job seeker"]
+
+
 def read_post(path):
     head, _, body = Path(path).read_text(encoding="utf-8").partition("\n\n")
     meta = {}
     for line in head.splitlines():
         k, _, v = line.partition(":")
         meta[k.strip().lower()] = v.strip()
-    meta["caption"] = body.strip()
+    caption, _, linkedin = body.partition("---linkedin---")
+    meta["caption"], meta["linkedin"] = caption.strip(), linkedin.strip()
     return meta
+
+
+def rule_breaks(meta):
+    text = " ".join([meta.get("caption", ""), meta.get("linkedin", ""), meta.get("x", ""), meta.get("image", "")]).lower()
+    hits = [b for b in BANNED if b in text]
+    for word in set(re.findall(r"[a-z]+", text)):
+        if hashlib.sha256(word.encode()).hexdigest()[:16] in BANNED_NAME_HASHES:
+            hits.append("a personal name")
+    return hits
 
 
 def public_url(path):
@@ -97,10 +123,11 @@ def send(to, subject, text, image=""):
 
 def email_manual(name, meta, ig_status):
     x_text = meta.get("x") or meta["caption"][:280]
+    linkedin = meta.get("linkedin") or "(No LinkedIn version for this post. Skip LinkedIn.)"
     send(env("NOTIFY_TO"), f"Own The Talk: post ready for LinkedIn and X ({name})",
          f"Instagram: {ig_status}\n\n"
          "========== LINKEDIN (copy everything below) ==========\n\n"
-         f"{meta['caption']}\n\n"
+         f"{linkedin}\n\n"
          "========== X (copy everything below) ==========\n\n"
          f"{x_text}\n\n"
          "The image is attached. Post it with both.\n",
@@ -123,14 +150,19 @@ def remind():
              f"This post goes out tomorrow at 7:00 PM IST, only if approved.\n\n"
              f"To approve: reply to Claude in chat, or open {edit}\n"
              f"and change 'approved: no' to 'approved: yes'.\n\n"
-             f"========== CAPTION ==========\n\n{meta['caption']}\n\n"
-             f"========== X VERSION ==========\n\n{meta.get('x', '')}\n",
+             f"========== INSTAGRAM ==========\n\n{meta['caption']}\n\n"
+             f"========== LINKEDIN ==========\n\n{meta.get('linkedin') or '(skip)'}\n\n"
+             f"========== X ==========\n\n{meta.get('x', '')}\n",
              meta.get("image", ""))
 
 
 def publish(path):
     meta = read_post(path)
     name = Path(path).name
+    broken = rule_breaks(meta)
+    if broken:
+        print(f"[blocked] {name} breaks the content rules ({', '.join(broken)}); not posted")
+        return False
     try:
         ig = f"posted (id {post_instagram(meta['caption'], public_url(meta.get('image', '')))})"
         ok_ig = True

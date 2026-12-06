@@ -19,3 +19,20 @@ The person who asks the better question owns the talk.
 Save this for your next sales call.
 
 #TalkUp #OwnTheTalk #SalesTips #ObjectionHandling #Sales #BusinessGrowth
+
+---linkedin---
+
+Discounting is the most expensive way to handle a price objection.
+
+When a buyer says "it's too expensive", most teams treat it as a pricing problem. It is usually a value-communication problem.
+
+Three things change when you stop dropping the price and ask "Compared to what?" instead:
+1. You learn the buyer's real reference point (a competitor, doing nothing, or an internal budget).
+2. You protect margin, which compounds across every future deal.
+3. You position the offer as an investment rather than a cost.
+
+Price objections are data. Teams that treat them as data win better deals.
+
+How does your team handle price pushback: discount, defend, or diagnose?
+
+#SalesStrategy #Pricing #B2BSales #BusinessGrowth
