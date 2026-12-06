@@ -1,5 +1,6 @@
 image: assets/posts/01-intro.png
-platforms: instagram,linkedin
+date: 2026-12-08
+x: Most people don't lack talent. They lack the words to own the room. Own The Talk: practical lessons on life, business and sales. New Talk Up episodes every week. #OwnTheTalk
 
 Most people don't lack talent. They lack the words to own the room.
 

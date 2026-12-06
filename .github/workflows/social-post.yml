@@ -1,24 +1,19 @@
 name: Post to socials
 
+# Runs every day at 7:00 PM IST and publishes posts whose date has arrived.
+# Can also be run by hand for one post file.
 on:
+  schedule:
+    - cron: "30 13 * * *"   # 13:30 UTC = 19:00 IST
   workflow_dispatch:
     inputs:
       post:
-        description: "Post file, e.g. posts/01-intro.md (leave empty to use text below)"
+        description: "Post file to publish now, e.g. posts/01-intro.md (empty = all due posts)"
         required: false
         default: ""
-      text:
-        description: "Caption (overrides the post file's caption)"
-        required: false
-        default: ""
-      platforms:
-        description: "Comma list: instagram,x,linkedin (empty = use the post file's list)"
-        required: false
-        default: ""
-      image:
-        description: "Image/video URL or repo path (empty = use the post file's image)"
-        required: false
-        default: ""
+
+permissions:
+  contents: write   # to record posted.log
 
 jobs:
   post:
@@ -28,23 +23,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests requests-oauthlib
+      - run: pip install requests
       - name: Publish
         env:
-          POST_FILE: ${{ inputs.post }}
-          POST_TEXT: ${{ inputs.text }}
-          PLATFORMS: ${{ inputs.platforms }}
-          IMAGE: ${{ inputs.image }}
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
-          LINKEDIN_AUTHOR: ${{ secrets.LINKEDIN_AUTHOR }}
-          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GRAPH_VERSION: ${{ vars.GRAPH_VERSION }}
-        run: python scripts/post_social.py
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_TO: ${{ secrets.NOTIFY_TO }}
+          POST_ARG: ${{ inputs.post || '--due' }}
+        run: python scripts/post_social.py "$POST_ARG"
+      - name: Record what was posted
+        if: always()
+        run: |
+          if [ -n "$(git status --porcelain posted.log)" ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add posted.log
+            git commit -m "Record posted"
+            git push
+          fi

@@ -1,43 +1,40 @@
 # Own The Talk: social posting
 
-Posts to Instagram, X and LinkedIn from GitHub Actions.
+- **Instagram** posts automatically on the scheduled day at 7:00 PM IST.
+- **LinkedIn and X** are posted by hand: at the same time, an email arrives with both versions ready to copy, and the image attached.
 
 ## Folders
-- `posts/` one file per post (caption + settings)
+- `posts/` one file per post
 - `assets/posts/` images for those posts
-- `assets/templates/` blank post (4:5) and reel cover (9:16) designs
+- `assets/templates/` blank post (4:5) and reel cover (9:16)
 - `assets/logo/` logo files (SVG)
+- `posted.log` filled in automatically; lists posts already published
 
 ## Post file format
 ```
+date: 2026-12-10
 image: assets/posts/02-talk-up-01.png
-platforms: instagram,linkedin,x
 x: Short version for X, under 280 characters
 
-Full caption for Instagram and LinkedIn goes after one blank line.
+Caption for Instagram and LinkedIn goes after one blank line.
 ```
 
 ## One-time setup
-Repo must be **public** so Instagram can fetch the images.
+The repo must stay **public** so Instagram can fetch the images.
 
 Settings → Secrets and variables → Actions → **Secrets**:
 
-| Secret | Where it comes from |
+| Secret | What it is |
 |---|---|
 | `IG_USER_ID` | Meta app → Instagram → API setup with Instagram Login → Generate access tokens |
 | `IG_TOKEN` | Same place (long-lived token) |
-| `GH_PAT` | GitHub fine-grained token with "Secrets: read and write" on this repo (renews `IG_TOKEN` monthly) |
-| `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET` | X developer console (app with Read and Write) |
-| `LINKEDIN_TOKEN`, `LINKEDIN_AUTHOR` | LinkedIn developer app (`w_member_social`); author is `urn:li:person:<id>` |
+| `GH_PAT` | GitHub fine-grained token with "Secrets: read and write" on this repo; renews `IG_TOKEN` every month |
+| `SMTP_USER` | Gmail address that sends the email |
+| `SMTP_PASS` | A Gmail **app password** for that address (Google Account → Security → App passwords) |
+| `NOTIFY_TO` | Email address that receives the LinkedIn and X versions |
 
-Optional **Variables**: `GRAPH_VERSION` (default `v23.0`), `LINKEDIN_VERSION` (default `202511`).
+## Posting
+- **Scheduled:** add a post file with a `date:`. It goes out at 7:00 PM IST on that day.
+- **Right now:** Actions → **Post to socials** → Run workflow → enter the post file, e.g. `posts/04-topic.md`.
 
-## Post
-Actions → **Post to socials** → Run workflow, and enter the post file, for example `posts/01-intro.md`.
-
-Or from a terminal:
-```bash
-gh workflow run social-post.yml -f post=posts/01-intro.md
-```
-
-Platforms without secrets set will fail and be reported; the others still post.
+To change the posting time, edit the `cron` line in `.github/workflows/social-post.yml` (it is in UTC; IST is UTC + 5:30).
