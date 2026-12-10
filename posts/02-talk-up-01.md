@@ -1,7 +1,7 @@
 image: assets/posts/02-talk-up-01.png
 share_image: assets/share/02-talk-up-01.png
 date: 2026-12-10
-approved: no
+approved: yes
 x: "It's too expensive" rarely means "I can't afford it." It means "I don't see the value yet." Before you discount, ask: "Compared to what?" The answer tells you what to explain next. #SalesStrategy #Pricing
 
 Talk Up #1: "It's too expensive."
