@@ -63,3 +63,30 @@ for ln in ['YOUR','TOPIC','HERE']:
 d.text((80,y+30),'Episode subtitle line',font=F(44,'Medium'),fill=MUTED)
 im.save('assets/templates/reel-cover-9x16.png')
 print('done')
+
+# ---------- Unbranded images for LinkedIn / X (no logo, no handle, no brand name, different look) ----------
+WHITE=(250,250,248); INK=(28,30,34); GREY=(95,100,108); BLUEISH=(38,70,110)
+def plain(name,kicker,headline,sub,hl=None,W=1080,H=1350):
+    im=Image.new('RGB',(W,H),WHITE); d=ImageDraw.Draw(im)
+    d.rectangle((0,0,W,14),fill=BLUEISH)
+    y=300
+    d.text((90,y),kicker.upper(),font=F(32,'SemiBold'),fill=BLUEISH); y+=75
+    hf=F(88,'ExtraBold')
+    for ln in wrap(d,headline,hf,W-180):
+        x=90
+        for word in ln.split(' '):
+            col=BLUEISH if hl and word.strip('.,"\'').lower() in hl else INK
+            d.text((x,y),word,font=hf,fill=col); x+=d.textlength(word+' ',font=hf)
+        y+=104
+    y+=36
+    sf=F(40,'Medium')
+    for ln in wrap(d,sub,sf,W-180):
+        d.text((90,y),ln,font=sf,fill=GREY); y+=56
+    assert y<H-120,(name,y)
+    im.save(name)
+plain('assets/share/02-talk-up-01.png','Sales strategy',
+      'Discounting is the most expensive way to handle a price objection.',
+      'Ask "Compared to what?" before you touch the price.',hl={'expensive'})
+plain('assets/share/03-clarity.png','Decision making',
+      'Confusion is expensive.',
+      '1. What do I actually want?\n2. What am I afraid will happen?\n3. What is the smallest step I can take today?',hl={'expensive'})

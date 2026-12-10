@@ -5,9 +5,10 @@
 2. **Never signal job seeking.** Never write "open to work", "open for work", "#OpenToWork", "looking for opportunities", "available for hire", "hire me" or anything with the same meaning, on any platform.
 3. **No faces, no personal details.** No photos of people behind the brand, no locations, employers, job titles or personal stories that could identify them.
 4. **Approval first.** Nothing is published without approval given the day before.
-5. **No pill or badge labels** on post images. Use the small kicker line above the headline instead.
+5. **LinkedIn and X never link to the brand.** No "Own The Talk", "@ownthetalk", logo, brand colours or "Talk Up" on LinkedIn or X, in text or images. They use their own unbranded images (`share_image`) in a different look (light background).
+6. **No pill or badge labels** on post images. Use the small kicker line above the headline instead.
 
-`scripts/post_social.py` blocks any post that breaks rules 1 or 2 automatically.
+`scripts/post_social.py` blocks any post that breaks rules 1, 2 or 5 automatically.
 
 ## Platform goals
 
@@ -43,6 +44,7 @@
 date: 2026-12-14
 approved: no
 image: assets/posts/04-topic.png
+share_image: assets/share/04-topic.png
 x: Short version for X (under 280 characters)
 
 Instagram caption...

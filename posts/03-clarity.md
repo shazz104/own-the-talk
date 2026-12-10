@@ -1,7 +1,8 @@
 image: assets/posts/03-clarity.png
+share_image: assets/share/03-clarity.png
 date: 2026-12-12
 approved: no
-x: Confusion is expensive. Before your next big decision, ask: What do I actually want? What am I afraid of? What is the smallest step I can take today? #OwnTheTalk #Clarity
+x: Confusion is expensive. Before your next big decision, ask: What do I actually want? What am I afraid of? What is the smallest step I can take today? #Clarity #DecisionMaking
 
 Confusion is expensive.
 

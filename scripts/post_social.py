@@ -10,7 +10,8 @@ Usage:
 Post file format (settings, blank line, caption):
   date: 2026-12-08
   approved: no            (must be "yes" or the post is held)
-  image: assets/posts/01-intro.png
+  image: assets/posts/01-intro.png          (Instagram, branded)
+  share_image: assets/share/01-intro.png    (LinkedIn/X, no brand at all)
   x: Short version for X (under 280 characters)
 
   Instagram caption...
@@ -59,9 +60,17 @@ def read_post(path):
     return meta
 
 
+# LinkedIn and X must never link back to the anonymous brand.
+BRAND_TERMS = ["own the talk", "ownthetalk", "talk up", "talkup"]
+
+
 def rule_breaks(meta):
     text = " ".join([meta.get("caption", ""), meta.get("linkedin", ""), meta.get("x", ""), meta.get("image", "")]).lower()
     hits = [b for b in BANNED if b in text]
+    personal = " ".join([meta.get("linkedin", ""), meta.get("x", "")]).lower()
+    hits += [f"brand name in LinkedIn/X: {b}" for b in BRAND_TERMS if b in personal]
+    if (meta.get("linkedin") or meta.get("x")) and not meta.get("share_image"):
+        hits.append("no unbranded share_image for LinkedIn/X")
     for word in set(re.findall(r"[a-z]+", text)):
         if hashlib.sha256(word.encode()).hexdigest()[:16] in BANNED_NAME_HASHES:
             hits.append("a personal name")
@@ -130,8 +139,8 @@ def email_manual(name, meta, ig_status):
          f"{linkedin}\n\n"
          "========== X (copy everything below) ==========\n\n"
          f"{x_text}\n\n"
-         "The image is attached. Post it with both.\n",
-         meta.get("image", ""))
+         "The attached image has no brand on it. Use it for both.\n",
+         meta.get("share_image", ""))
 
 
 def approved(meta):
