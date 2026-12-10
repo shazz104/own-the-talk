@@ -1,4 +1,5 @@
-image: assets/posts/03-clarity.png
+image: assets/reels/03-clarity.mp4
+instagram: manual
 share_image: assets/share/03-clarity.png
 date: 2026-12-12
 approved: no

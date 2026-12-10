@@ -10,7 +10,8 @@ Usage:
 Post file format (settings, blank line, caption):
   date: 2026-12-08
   approved: no            (must be "yes" or the post is held)
-  image: assets/posts/01-intro.png          (Instagram, branded)
+  image: assets/posts/01-intro.png          (Instagram, branded; .mp4 for a reel)
+  instagram: manual                         (optional: post by hand, e.g. reels with trending audio)
   share_image: assets/share/01-intro.png    (LinkedIn/X, no brand at all)
   x: Short version for X (under 280 characters)
 
@@ -172,11 +173,19 @@ def publish(path):
     if broken:
         print(f"[blocked] {name} breaks the content rules ({', '.join(broken)}); not posted")
         return False
-    try:
-        ig = f"posted (id {post_instagram(meta['caption'], public_url(meta.get('image', '')))})"
-        ok_ig = True
-    except Exception as e:
-        ig, ok_ig = f"FAILED: {e}", False
+    if meta.get("instagram", "").lower() == "manual":
+        # Reels go up by hand so trending audio can be added in the Instagram app.
+        ig, ok_ig = f"post by hand with trending audio: {public_url(meta.get('image', ''))}", True
+        send(env("APPROVER_EMAIL") or env("NOTIFY_TO"), f"Own The Talk: reel to post by hand today ({name})",
+             f"Download the reel: {public_url(meta.get('image', ''))}\n\n"
+             "In the Instagram app: New reel > pick the video > Add audio (trending track) > paste the caption.\n\n"
+             f"========== CAPTION ==========\n\n{meta['caption']}\n")
+    else:
+        try:
+            ig = f"posted (id {post_instagram(meta['caption'], public_url(meta.get('image', '')))})"
+            ok_ig = True
+        except Exception as e:
+            ig, ok_ig = f"FAILED: {e}", False
     print(f"[instagram] {ig}")
     email_manual(name, meta, ig)
     return ok_ig
