@@ -29,6 +29,32 @@
 - Ask questions and reply to others in business, sales and startup conversations.
 - Turn the best Instagram ideas into short threads.
 
+## Content pattern (updated: reach first)
+
+**Mix per week on Instagram:** 4 reels + 1 carousel. Single images only when there is nothing better.
+
+**Every reel**
+- 7 to 15 seconds, text on screen, a hook in the first second, trending audio added in the app.
+- Built to be sent: end with a line like "Send this to someone who..." (DM sends are the strongest signal for reaching new people).
+- Caption names the topic in plain words (search) + 3 to 5 niche hashtags.
+
+**Reel formats (rotate)**
+1. "Stop saying X. Say Y." (sales and business scripts)
+2. Myth vs truth
+3. POV / relatable moment ("POV: the client says 'send me a proposal'")
+4. 3-step framework
+5. "Save this before your next meeting / interview / negotiation"
+
+**Carousel (for saves):** 6 to 8 slides, one idea per slide, last slide asks for a save.
+
+**Daily routine (by hand, about 20 minutes)**
+- Reply to every comment in the first hour after posting.
+- Leave useful comments on 10 accounts in the same niche.
+
+**Source material:** the expertise in the CV is the base for topics (skills, industries, lessons). Never use anything from it that could identify a person: no employer names, job titles, dates, projects, places or numbers that can be traced.
+
+**Judge results after 3 weeks** of this pattern, not after single posts.
+
 ## Voice
 - Direct, calm, practical. No hype, no emojis in headlines.
 - "You" focused. The brand speaks; no "I" stories.
