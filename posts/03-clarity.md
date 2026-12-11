@@ -2,7 +2,7 @@ image: assets/reels/03-clarity.mp4
 instagram: manual
 share_image: assets/share/03-clarity.png
 date: 2026-12-12
-approved: no
+approved: yes
 x: Confusion is expensive. Before your next big decision, ask: What do I actually want? What am I afraid of? What is the smallest step I can take today? #Clarity #DecisionMaking
 
 Confusion is expensive.
