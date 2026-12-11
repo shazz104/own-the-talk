@@ -55,6 +55,17 @@
 
 **Judge results after 3 weeks** of this pattern, not after single posts.
 
+## Growth roadmap (Instagram)
+
+| Stage | Main levers |
+|---|---|
+| 0 to 200 followers | 4 reels a week with trending audio; reply to every comment in the first hour; 10 useful comments a day on niche accounts; Instagram Stories daily (polls and questions) to warm up followers; profile optimised (name field with keywords, clear bio, pinned best 3 reels) |
+| 200 followers | **Trial reels** unlock (public professional account, 200+ followers, eligible for recommendations): post every new hook as a trial first, share to followers only if it performs |
+| 200 to 1,000 | Repeat the formats that win; collab posts with small accounts in the same niche (brand-only, no faces); carousels that answer common questions for saves |
+| 1,000+ | Broadcast channel for loyal followers; lead magnet (free checklist via DM keyword) |
+
+Check **Settings > Account Status** monthly: an account that is not eligible for recommendations loses reach to non-followers and trial reels.
+
 ## Voice
 - Direct, calm, practical. No hype, no emojis in headlines.
 - "You" focused. The brand speaks; no "I" stories.
