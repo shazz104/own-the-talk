@@ -93,3 +93,6 @@ plain('assets/share/03-clarity.png','Decision making',
 plain('assets/share/04-checking-in.png','Sales follow-ups',
       'Stop sending "just checking in."',
       'Lead with new value: "I found something that could save you time this quarter. Got 10 minutes?"',hl={'checking','in."'})
+plain('assets/share/05-appraisal.png','Appraisal season',
+      '"I worked really hard" is not an argument.',
+      'Bring results, market data and a number. Average hike projected for 2027 in India: 9.1% (Aon).',hl={'argument.'})
