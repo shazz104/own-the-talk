@@ -90,3 +90,6 @@ plain('assets/share/02-talk-up-01.png','Sales strategy',
 plain('assets/share/03-clarity.png','Decision making',
       'Confusion is expensive.',
       '1. What do I actually want?\n2. What am I afraid will happen?\n3. What is the smallest step I can take today?',hl={'expensive'})
+plain('assets/share/04-checking-in.png','Sales follow-ups',
+      'Stop sending "just checking in."',
+      'Lead with new value: "I found something that could save you time this quarter. Got 10 minutes?"',hl={'checking','in."'})

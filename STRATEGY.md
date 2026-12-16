@@ -33,8 +33,12 @@
 
 **Mix per week on Instagram:** 4 reels + 1 carousel. Single images only when there is nothing better.
 
-**Every reel**
-- 7 to 15 seconds, text on screen, a hook in the first second, trending audio added in the app.
+**Every reel (hook rules, after the first reel had a 100% skip rate)**
+- Frame 1 shows the full hook instantly: huge, high-contrast text, no fade-in. A bright gold background works for the hook frame.
+- The hook names a specific moment the viewer recognises ("Stop saying 'just checking in'"), never an abstract idea ("Confusion is expensive").
+- Something changes within the first second: a strike-through, a cut, a slow zoom.
+- 7 to 9 seconds. The last line points back to the start so the reel loops.
+- Trending audio added in the app.
 - Built to be sent: end with a line like "Send this to someone who..." (DM sends are the strongest signal for reaching new people).
 - Caption names the topic in plain words (search) + 3 to 5 niche hashtags.
 
